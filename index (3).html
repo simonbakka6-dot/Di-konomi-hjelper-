@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Din økonomi hjelper</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #edf3ef;
+      --primary: #0f4c3a;
+      --primary-hover: #0a382b;
+      --accent: #1e8a67;
+      --accent-soft: #e3f5ee;
+      --text: #13221c;
+      --muted: #52665e;
+      --border: #d5e0da;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --warn: #b54708;
+      --warn-soft: #fffaeb;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 76, 58, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .demo-banner {
+      background: #102a22;
+      color: #e6f4ee;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 8px 14px;
+      font-weight: 500;
+    }
+
+    .demo-banner strong { color: #6ee7b7; }
+
+    /* Start / Login */
+    .landing-wrap {
+      min-height: calc(100vh - 34px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at top right, rgba(30, 138, 103, 0.14), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(15, 76, 58, 0.10), transparent 42%),
+        var(--bg);
+    }
+
+    .landing-card {
+      width: 100%;
+      max-width: 920px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 780px) {
+      .landing-card { grid-template-columns: 1.15fr 0.85fr; }
+    }
+
+    .landing-hero {
+      padding: 36px 28px;
+      background: linear-gradient(145deg, #0f4c3a 0%, #166a50 100%);
+      color: #ffffff;
+    }
+
+    @media (min-width: 780px) {
+      .landing-hero { padding: 48px 42px; }
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .landing-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .landing-hero p {
+      margin: 0 0 22px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.02rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .landing-login {
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (min-width: 780px) {
+      .landing-login { padding: 42px 36px; }
+    }
+
+    .landing-login h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+    }
+
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-bankid {
+      background: #1d2939;
+      color: #ffffff;
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      margin-top: 16px;
+    }
+    .btn-bankid:hover:not(:disabled) { background: #101828; }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #e1ebe5; }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+
+    .field {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid rgba(30, 138, 103, 0.25);
+      border-color: var(--accent);
+    }
+
+    /* App Layout */
+    .app-shell {
+      display: none;
+      min-height: calc(100vh - 34px);
+    }
+
+    .app-shell.active { display: flex; flex-direction: column; }
+
+    @media (min-width: 900px) {
+      .app-shell.active { flex-direction: row; }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .sidebar {
+        width: 260px;
+        flex: 0 0 260px;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+        min-height: calc(100vh - 34px);
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+      }
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sidebar-brand h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media (min-width: 900px) {
+      .nav-list {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        flex: 1;
+      }
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--primary); }
+
+    .main-content {
+      flex: 1;
+      padding: 20px 16px 40px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 900px) {
+      .main-content { padding: 28px 32px 48px; }
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 76, 58, 0.04);
+    }
+
+    .kpi-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; margin: 4px 0 2px; color: var(--text); }
+    .kpi-value.pos { color: var(--accent); }
+    .kpi-value.neg { color: var(--danger); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .grid-2 { grid-template-columns: 1.2fr 0.8fr; }
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quick-tile {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 650;
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .quick-tile:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+    .pill-ok { background: var(--accent-soft); color: var(--primary); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-off { background: #f2f4f7; color: #475467; }
+
+    .scan-box {
+      border: 2px dashed var(--border);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .bank-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Chatbot */
+    .chat-box {
+      height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fafcfb;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.93rem;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.94rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .notice {
+      background: var(--warn-soft);
+      border: 1px solid #fedf89;
+      color: #7a2e0e;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>DEMO-VERSJON:</strong> BankID, Vipps og norske bankkoplingar er simulerte i nettlesaren. Ikkje legg inn ekte personnummer eller bankdata.
+  </div>
+
+  <!-- START / LOGIN -->
+  <section id="landing" class="landing-wrap">
+    <div class="landing-card">
+      <div class="landing-hero">
+        <span class="brand-pill">Norsk økonomioversikt · Nynorsk</span>
+        <h1>Din økonomi hjelper</h1>
+        <p>
+          Få full kontroll over inntekter, utgifter, kvitteringar, rekningar og abonnement på éin samla stad – med ein innebygd rådgjevande chatbot.
+        </p>
+        <ul class="feature-list">
+          <li>✓ Legg inn og skann kvitteringar (simulert OCR)</li>
+          <li>✓ Legg inn og skann rekningar med forfallsdato</li>
+          <li>✓ Oversikt over inntekter, utgifter og abonnement</li>
+          <li>✓ Kople til bankar og Vipps (demo-simulering)</li>
+          <li>✓ Rådgjevande chatbot som ser dine lagra tal</li>
+        </ul>
+      </div>
+
+      <div class="landing-login">
+        <h2>Logg inn</h2>
+        <p class="muted">
+          Her kan du teste innlogging med simulert <strong>BankID</strong>. Alt blir lagra lokalt i din eigen nettlesar (`localStorage`).
+        </p>
+
+        <div class="field">
+          <label for="loginName">Namn (valfritt i demo)</label>
+          <input id="loginName" type="text" placeholder="T.d. Simon" value="Simon" />
+        </div>
+
+        <button id="bankIdBtn" class="btn btn-bankid" onclick="simulateBankIdLogin()">
+          <span id="bankIdBtnText">Logg inn med BankID (Demo)</span>
+        </button>
+
+        <p class="muted" style="margin-top:14px; font-size:0.8rem;">
+          Tryggleiksmerknad: Ekte BankID, Vipps og bankdata (PSD2/Open Banking) krev ein sikker backend-server og kan ikkje køyrast berre på GitHub Pages.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h2>Din økonomi hjelper</h2>
+      </div>
+      <nav class="nav-list" id="navList"></nav>
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+        <div class="muted" style="font-size:0.82rem; margin-bottom:8px;">
+          Innlogga som <strong id="userBadge">Simon</strong> (Demo)
+        </div>
+        <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="logout()">Logg ut</button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainView"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "din_okonomi_hjelper_demo_v1";
+
+    const DEFAULT_DATA = {
+      user: "Simon",
+      incomes: [
+        { id: 1, title: "Løn / stipend", amount: 18500, date: "2027-01-01", category: "Inntekt" },
+        { id: 2, title: "Ekstrajobb", amount: 3200, date: "2027-01-05", category: "Inntekt" }
+      ],
+      expenses: [
+        { id: 1, title: "Daglegvarer – Coop", amount: 2450, date: "2027-01-03", category: "Mat" },
+        { id: 2, title: "Buss og tog", amount: 680, date: "2027-01-04", category: "Transport" },
+        { id: 3, title: "Straum", amount: 1120, date: "2027-01-06", category: "Bustad" },
+        { id: 4, title: "Kino og fritid", amount: 390, date: "2027-01-07", category: "Fritid" }
+      ],
+      receipts: [
+        { id: 1, store: "Rema 1000", amount: 428, date: "2027-01-03", note: "Vekehandel" },
+        { id: 2, store: "Apotek 1", amount: 189, date: "2027-01-06", note: "Helse og pleie" }
+      ],
+      bills: [
+        { id: 1, vendor: "Straumselskap AS", amount: 1120, due: "2027-01-20", paid: false },
+        { id: 2, vendor: "Internett leverandør", amount: 549, due: "2027-01-15", paid: true }
+      ],
+      subscriptions: [
+        { id: 1, name: "Musikkstrøyming", amount: 129, cycle: "Månadleg", active: true },
+        { id: 2, name: "Videostrøyming", amount: 159, cycle: "Månadleg", active: true },
+        { id: 3, name: "Mobilabonnement", amount: 299, cycle: "Månadleg", active: true },
+        { id: 4, name: "Skylagring", amount: 39, cycle: "Månadleg", active: false }
+      ],
+      connections: [
+        { id: "dnb", name: "DNB", type: "Bank", connected: false },
+        { id: "spbnorge", name: "Sparebanken Norge", type: "Bank", connected: true },
+        { id: "sb1", name: "Sparebanken 1", type: "Bank", connected: false },
+        { id: "nordea", name: "Nordea", type: "Bank", connected: false },
+        { id: "hb", name: "Handelsbanken", type: "Bank", connected: false },
+        { id: "sbanken", name: "Sbanken", type: "Bank", connected: false },
+        { id: "vipps", name: "Vipps", type: "Betalingsapp", connected: true }
+      ],
+      chat: [
+        { role: "bot", text: "Hei! Eg er din rådgjevande økonomi-chatbot. Spør meg om inntekter, utgifter, abonnement, korleis du kan spare, eller status på rekningane dine." }
+      ]
+    };
+
+    const NAV_ITEMS = [
+      { id: "dashboard", label: "Oversikt", icon: "📊" },
+      { id: "receipts", label: "Kvitteringar", icon: "🧾" },
+      { id: "bills", label: "Rekningar", icon: "📄" },
+      { id: "incomes", label: "Inntekter", icon: "💰" },
+      { id: "expenses", label: "Utgifter", icon: "🛒" },
+      { id: "subscriptions", label: "Abonnement", icon: "🔁" },
+      { id: "banks", label: "Bank & Vipps", icon: "🏦" },
+      { id: "chat", label: "Rådgjevar", icon: "💬" }
+    ];
+
+    let appData = loadData();
+    let currentTab = "dashboard";
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+      } catch (_) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (_) {}
+    }
+
+    function fmtNok(n) {
+      return new Intl.NumberFormat("nn-NO", { style: "currency", currency: "NOK", maximumFractionDigits: 0 }).format(n || 0);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function simulateBankIdLogin() {
+      const btn = document.getElementById("bankIdBtn");
+      const txt = document.getElementById("bankIdBtnText");
+      const nameInput = document.getElementById("loginName").value.trim();
+      if (nameInput) appData.user = nameInput;
+      saveData();
+
+      btn.disabled = true;
+      txt.textContent = "Bekreftar med BankID (Demo)...";
+      setTimeout(() => {
+        btn.disabled = false;
+        txt.textContent = "Logg inn med BankID (Demo)";
+        document.getElementById("landing").style.display = "none";
+        document.getElementById("appShell").classList.add("active");
+        document.getElementById("userBadge").textContent = appData.user;
+        renderNav();
+        renderView();
+      }, 900);
+    }
+
+    function logout() {
+      document.getElementById("appShell").classList.remove("active");
+      document.getElementById("landing").style.display = "flex";
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      renderNav();
+      renderView();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("navList");
+      nav.innerHTML = NAV_ITEMS.map((item) => `
+        <button class="nav-btn ${currentTab === item.id ? "active" : ""}" onclick="switchTab('${item.id}')">
+          <span>${item.icon}</span>
+          <span>${item.label}</span>
+        </button>
+      `).join("");
+    }
+
+    function calcTotals() {
+      const income = appData.incomes.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const expense = appData.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const subs = appData.subscriptions.filter((x) => x.active).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const unpaidBills = appData.bills.filter((x) => !x.paid).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const net = income - expense - subs;
+      return { income, expense, subs, unpaidBills, net };
+    }
+
+    function renderView() {
+      const el = document.getElementById("mainView");
+      switch (currentTab) {
+        case "dashboard": el.innerHTML = viewDashboard(); break;
+        case "receipts": el.innerHTML = viewReceipts(); break;
+        case "bills": el.innerHTML = viewBills(); break;
+        case "incomes": el.innerHTML = viewIncomes(); break;
+        case "expenses": el.innerHTML = viewExpenses(); break;
+        case "subscriptions": el.innerHTML = viewSubscriptions(); break;
+        case "banks": el.innerHTML = viewBanks(); break;
+        case "chat": el.innerHTML = viewChat(); break;
+        default: el.innerHTML = viewDashboard();
+      }
+      if (currentTab === "chat") {
+        const box = document.getElementById("chatBox");
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function viewDashboard() {
+      const t = calcTotals();
+      const catMap = {};
+      appData.expenses.forEach((e) => {
+        catMap[e.category] = (catMap[e.category] || 0) + Number(e.amount || 0);
+      });
+      if (t.subs > 0) catMap["Abonnement"] = t.subs;
+      const maxCat = Math.max(1, ...Object.values(catMap));
+
+      return `
+        <div class="page-head">
+          <div>
+            <h1>Oversikt</h1>
+            <p class="muted" style="margin:0;">Velkomen tilbake, ${esc(appData.user)}. Her er status for økonomien din i demo-appen.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('chat')">Spør rådgjevaren</button>
+        </div>
+
+        <div class="grid-kpi">
+          <div class="card">
+            <div class="kpi-label">Samla inntekter</div>
+            <div class="kpi-value pos">${fmtNok(t.income)}</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Utgifter + abonnement</div>
+            <div class="kpi-value neg">${fmtNok(t.expense + t.subs)}</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Balanse igjen</div>
+            <div class="kpi-value ${t.net >= 0 ? "pos" : "neg"}">${fmtNok(t.net)}</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Ubetalte rekningar</div>
+            <div class="kpi-value">${fmtNok(t.unpaidBills)}</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;">Utgifter etter kategori</h3>
+            ${Object.entries(catMap).map(([cat, val]) => `
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span>${esc(cat)}</span>
+                  <span>${fmtNok(val)}</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${Math.round((val / maxCat) * 100)}%"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0;">Snarvegar</h3>
+            <div class="quick-grid">
+              <button class="quick-tile" onclick="switchTab('receipts')">🧾 Skann kvittering</button>
+              <button class="quick-tile" onclick="switchTab('bills')">📄 Skann rekning</button>
+              <button class="quick-tile" onclick="switchTab('incomes')">💰 Legg inn inntekt</button>
+              <button class="quick-tile" onclick="switchTab('expenses')">🛒 Legg inn utgift</button>
+              <button class="quick-tile" onclick="switchTab('subscriptions')">🔁 Abonnement</button>
+              <button class="quick-tile" onclick="switchTab('banks')">🏦 Bank & Vipps</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function viewReceipts() {
+      return `
+        <div class="page-head">
+          <h1>Kvitteringar</h1>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="scan-box">
+            <p style="margin:0 0 10px; font-weight:650;">Skann kvittering (simulert OCR)</p>
+            <input type="file" accept="image/*,.pdf" onchange="simulateReceiptScan(this)" />
+            <p id="receiptScanStatus" class="muted" style="margin:8px 0 0; font-size:0.84rem;">
+              Vel eit bilete eller PDF for å fylle ut felta automatisk i demo-modus.
+            </p>
+          </div>
+          <form class="form-grid" onsubmit="addReceipt(event)">
+            <div class="field">
+              <label>Butikk</label>
+              <input id="recStore" required placeholder="T.d. Kiwi" />
+            </div>
+            <div class="field">
+              <label>Beløp (kr)</label>
+              <input id="recAmount" type="number" min="1" required placeholder="350" />
+            </div>
+            <div class="field">
+              <label>Dato</label>
+              <input id="recDate" type="date" value="2027-01-01" required />
+            </div>
+            <div class="field">
+              <label>Merknad</label>
+              <input id="recNote" placeholder="Mat / utstyr" />
+            </div>
+            <button class="btn btn-primary" type="submit">Lagre kvittering</button>
+          </form>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Butikk</th><th>Dato</th><th>Merknad</th><th>Beløp</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${appData.receipts.map((r) => `
+                <tr>
+                  <td><strong>${esc(r.store)}</strong></td>
+                  <td>${esc(r.date)}</td>
+                  <td>${esc(r.note || "-")}</td>
+                  <td>${fmtNok(r.amount)}</td>
+                  <td><button class="btn btn-danger btn-sm" onclick="removeItem('receipts', ${r.id})">Slett</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function simulateReceiptScan(input) {
+      if (!input.files || !input.files.length) return;
+      const status = document.getElementById("receiptScanStatus");
+      status.textContent = "Skannar kvittering (simulert OCR)...";
+      setTimeout(() => {
+        document.getElementById("recStore").value = "Kiwi (skanna)";
+        document.getElementById("recAmount").value = "319";
+        document.getElementById("recDate").value = "2027-01-01";
+        document.getElementById("recNote").value = "Auto-fylt frå bilete (demo)";
+        status.textContent = "Ferdig skanna! Kontroller felta og trykk Lagre kvittering.";
+      }, 750);
+    }
+
+    function addReceipt(e) {
+      e.preventDefault();
+      appData.receipts.unshift({
+        id: Date.now(),
+        store: document.getElementById("recStore").value.trim(),
+        amount: Number(document.getElementById("recAmount").value),
+        date: document.getElementById("recDate").value,
+        note: document.getElementById("recNote").value.trim()
+      });
+      saveData();
+      renderView();
+    }
+
+    function viewBills() {
+      return `
+        <div class="page-head"><h1>Rekningar</h1></div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="scan-box">
+            <p style="margin:0 0 10px; font-weight:650;">Skann rekning / faktura (simulert OCR)</p>
+            <input type="file" accept="image/*,.pdf" onchange="simulateBillScan(this)" />
+            <p id="billScanStatus" class="muted" style="margin:8px 0 0; font-size:0.84rem;">
+              Vel ein faktura for å simulere automatisk utfylling av forfallsdato og beløp.
+            </p>
+          </div>
+          <form class="form-grid" onsubmit="addBill(event)">
+            <div class="field">
+              <label>Mottakar / selskap</label>
+              <input id="billVendor" required placeholder="T.d. Kraftselskap AS" />
+            </div>
+            <div class="field">
+              <label>Beløp (kr)</label>
+              <input id="billAmount" type="number" min="1" required placeholder="890" />
+            </div>
+            <div class="field">
+              <label>Forfallsdato</label>
+              <input id="billDue" type="date" value="2027-01-25" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Legg inn rekning</button>
+          </form>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Mottakar</th><th>Forfallsdato</th><th>Beløp</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              ${appData.bills.map((b) => `
+                <tr>
+                  <td><strong>${esc(b.vendor)}</strong></td>
+                  <td>${esc(b.due)}</td>
+                  <td>${fmtNok(b.amount)}</td>
+                  <td><span class="pill ${b.paid ? "pill-ok" : "pill-warn"}">${b.paid ? "Betalt" : "Ubetalt"}</span></td>
+                  <td style="display:flex; gap:6px;">
+                    <button class="btn btn-secondary btn-sm" onclick="toggleBillPaid(${b.id})">${b.paid ? "Marker ubetalt" : "Marker betalt"}</button>
+                    <button class="btn btn-danger btn-sm" onclick="removeItem('bills', ${b.id})">Slett</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function simulateBillScan(input) {
+      if (!input.files || !input.files.length) return;
+      const status = document.getElementById("billScanStatus");
+      status.textContent = "Skannar rekning (simulert OCR)...";
+      setTimeout(() => {
+        document.getElementById("billVendor").value = "Mobil & Nett AS (skanna)";
+        document.getElementById("billAmount").value = "499";
+        document.getElementById("billDue").value = "2027-01-28";
+        status.textContent = "Ferdig skanna! Kontroller felta og trykk Legg inn rekning.";
+      }, 750);
+    }
+
+    function addBill(e) {
+      e.preventDefault();
+      appData.bills.unshift({
+        id: Date.now(),
+        vendor: document.getElementById("billVendor").value.trim(),
+        amount: Number(document.getElementById("billAmount").value),
+        due: document.getElementById("billDue").value,
+        paid: false
+      });
+      saveData();
+      renderView();
+    }
+
+    function toggleBillPaid(id) {
+      const b = appData.bills.find((x) => x.id === id);
+      if (b) b.paid = !b.paid;
+      saveData();
+      renderView();
+    }
+
+    function viewIncomes() {
+      const total = calcTotals().income;
+      return `
+        <div class="page-head">
+          <h1>Inntekter</h1>
+          <span class="pill pill-ok">Totalt: ${fmtNok(total)}</span>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <form class="form-grid" onsubmit="addIncome(event)">
+            <div class="field"><label>Beskriving</label><input id="incTitle" required placeholder="T.d. Løn" /></div>
+            <div class="field"><label>Beløp (kr)</label><input id="incAmount" type="number" min="1" required placeholder="15000" /></div>
+            <div class="field"><label>Dato</label><input id="incDate" type="date" value="2027-01-01" required /></div>
+            <button class="btn btn-primary" type="submit">Legg til inntekt</button>
+          </form>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Beskriving</th><th>Dato</th><th>Beløp</th><th></th></tr></thead>
+            <tbody>
+              ${appData.incomes.map((i) => `
+                <tr>
+                  <td><strong>${esc(i.title)}</strong></td>
+                  <td>${esc(i.date)}</td>
+                  <td style="color:var(--accent); font-weight:700;">+${fmtNok(i.amount)}</td>
+                  <td><button class="btn btn-danger btn-sm" onclick="removeItem('incomes', ${i.id})">Slett</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function addIncome(e) {
+      e.preventDefault();
+      appData.incomes.unshift({
+        id: Date.now(),
+        title: document.getElementById("incTitle").value.trim(),
+        amount: Number(document.getElementById("incAmount").value),
+        date: document.getElementById("incDate").value,
+        category: "Inntekt"
+      });
+      saveData();
+      renderView();
+    }
+
+    function viewExpenses() {
+      const total = calcTotals().expense;
+      return `
+        <div class="page-head">
+          <h1>Utgifter</h1>
+          <span class="pill pill-warn">Totalt: ${fmtNok(total)}</span>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <form class="form-grid" onsubmit="addExpense(event)">
+            <div class="field"><label>Beskriving</label><input id="expTitle" required placeholder="T.d. Matbutikk" /></div>
+            <div class="field"><label>Beløp (kr)</label><input id="expAmount" type="number" min="1" required placeholder="450" /></div>
+            <div class="field">
+              <label>Kategori</label>
+              <select id="expCat">
+                <option>Mat</option>
+                <option>Bustad</option>
+                <option>Transport</option>
+                <option>Fritid</option>
+                <option>Anna</option>
+              </select>
+            </div>
+            <div class="field"><label>Dato</label><input id="expDate" type="date" value="2027-01-01" required /></div>
+            <button class="btn btn-primary" type="submit">Legg til utgift</button>
+          </form>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Beskriving</th><th>Kategori</th><th>Dato</th><th>Beløp</th><th></th></tr></thead>
+            <tbody>
+              ${appData.expenses.map((x) => `
+                <tr>
+                  <td><strong>${esc(x.title)}</strong></td>
+                  <td>${esc(x.category)}</td>
+                  <td>${esc(x.date)}</td>
+                  <td style="color:var(--danger); font-weight:700;">-${fmtNok(x.amount)}</td>
+                  <td><button class="btn btn-danger btn-sm" onclick="removeItem('expenses', ${x.id})">Slett</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function addExpense(e) {
+      e.preventDefault();
+      appData.expenses.unshift({
+        id: Date.now(),
+        title: document.getElementById("expTitle").value.trim(),
+        amount: Number(document.getElementById("expAmount").value),
+        category: document.getElementById("expCat").value,
+        date: document.getElementById("expDate").value
+      });
+      saveData();
+      renderView();
+    }
+
+    function viewSubscriptions() {
+      const total = calcTotals().subs;
+      return `
+        <div class="page-head">
+          <h1>Abonnement</h1>
+          <span class="pill pill-ok">Aktive per mnd: ${fmtNok(total)}</span>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <form class="form-grid" onsubmit="addSubscription(event)">
+            <div class="field"><label>Namn</label><input id="subName" required placeholder="T.d. Strøymeteneste" /></div>
+            <div class="field"><label>Beløp per mnd (kr)</label><input id="subAmount" type="number" min="1" required placeholder="129" /></div>
+            <button class="btn btn-primary" type="submit">Legg til abonnement</button>
+          </form>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Abonnement</th><th>Intervall</th><th>Beløp</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              ${appData.subscriptions.map((s) => `
+                <tr>
+                  <td><strong>${esc(s.name)}</strong></td>
+                  <td>${esc(s.cycle)}</td>
+                  <td>${fmtNok(s.amount)}</td>
+                  <td><span class="pill ${s.active ? "pill-ok" : "pill-off"}">${s.active ? "Aktiv" : "Pausa"}</span></td>
+                  <td style="display:flex; gap:6px;">
+                    <button class="btn btn-secondary btn-sm" onclick="toggleSub(${s.id})">${s.active ? "Pause" : "Aktiver"}</button>
+                    <button class="btn btn-danger btn-sm" onclick="removeItem('subscriptions', ${s.id})">Slett</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function addSubscription(e) {
+      e.preventDefault();
+      appData.subscriptions.unshift({
+        id: Date.now(),
+        name: document.getElementById("subName").value.trim(),
+        amount: Number(document.getElementById("subAmount").value),
+        cycle: "Månadleg",
+        active: true
+      });
+      saveData();
+      renderView();
+    }
+
+    function toggleSub(id) {
+      const s = appData.subscriptions.find((x) => x.id === id);
+      if (s) s.active = !s.active;
+      saveData();
+      renderView();
+    }
+
+    function viewBanks() {
+      return `
+        <div class="page-head"><h1>Bank & Vipps</h1></div>
+        <div class="notice">
+          <strong>Viktig:</strong> Alle bankkoplingar og Vipps her er <strong>simulerte</strong> for demo-bruk. Ekte kopling til norske bankar (Open Banking / PSD2) krev ein sikker backend-server og lisensiering.
+        </div>
+        <div class="bank-grid">
+          ${appData.connections.map((c) => `
+            <div class="bank-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>${esc(c.name)}</strong>
+                <span class="pill ${c.connected ? "pill-ok" : "pill-off"}">${c.connected ? "Kopla til (Demo)" : "Ikkje kopla"}</span>
+              </div>
+              <div class="muted" style="font-size:0.84rem;">Type: ${esc(c.type)}</div>
+              <button class="btn ${c.connected ? "btn-secondary" : "btn-primary"} btn-sm" onclick="toggleBank('${c.id}')">
+                ${c.connected ? "Kople frå" : "Kople til (Demo)"}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function toggleBank(id) {
+      const c = appData.connections.find((x) => x.id === id);
+      if (c) c.connected = !c.connected;
+      saveData();
+      renderView();
+    }
+
+    function viewChat() {
+      return `
+        <div class="page-head"><h1>Rådgjevande chatbot</h1></div>
+        <div class="card">
+          <div id="chatBox" class="chat-box">
+            ${appData.chat.map((m) => `<div class="msg ${m.role}">${esc(m.text)}</div>`).join("")}
+          </div>
+          <form class="chat-input-row" onsubmit="sendChat(event)">
+            <input id="chatInput" placeholder="Skriv eit spørsmål, t.d. 'Korleis kan eg spare meir?'" required />
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function buildAdvisorReply(question) {
+      const q = question.toLowerCase();
+      const t = calcTotals();
+      const activeSubs = appData.subscriptions.filter((x) => x.active).length;
+
+      if (q.includes("inntekt") || q.includes("tener")) {
+        return `Samla registrerte inntekter er ${fmtNok(t.income)}.`;
+      }
+      if (q.includes("utgift") || q.includes("brukar")) {
+        return `Registrerte utgifter er ${fmtNok(t.expense)} pluss ${fmtNok(t.subs)} i aktive abonnement (totalt ${fmtNok(t.expense + t.subs)}).`;
+      }
+      if (q.includes("abonnement") || q.includes("abo")) {
+        return `Du har ${activeSubs} aktive abonnement som kostar ${fmtNok(t.subs)} per månad. Sjå over om du kan pause nokon du brukar sjeldan.`;
+      }
+      if (q.includes("rekning") || q.includes("forfall")) {
+        return `Du har ${fmtNok(t.unpaidBills)} i ubetalte rekningar registrert i appen.`;
+      }
+      if (q.includes("spare") || q.includes("tips") || q.includes("råd")) {
+        return `Etter utgifter og abonnement har du ${fmtNok(t.net)} igjen. Eit godt tips er å sjekke aktive abonnement (${fmtNok(t.subs)}/mnd) og setje av ein fast del når inntekta kjem inn.`;
+      }
+      return `Status no: ${fmtNok(t.income)} inn, ${fmtNok(t.expense + t.subs)} ut, og ${fmtNok(t.net)} i balanse. Spør gjerne konkret om inntekter, utgifter, rekningar eller abonnement!`;
+    }
+
+    function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      appData.chat.push({ role: "user", text });
+      appData.chat.push({ role: "bot", text: buildAdvisorReply(text) });
+      saveData();
+      input.value = "";
+      renderView();
+    }
+
+    function removeItem(key, id) {
+      appData[key] = appData[key].filter((x) => x.id !== id);
+      saveData();
+      renderView();
+    }
+  </script>
+</body>
+</html>
